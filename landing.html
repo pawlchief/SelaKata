@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SelaKata — Pemeriksa EYD V &amp; Tanda Baca</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #64748b;
+      --blue: #3b82f6;
+      --blue-dark: #2563eb;
+      --blue-soft: #eff6ff;
+      --amber: #f59e0b;
+      --amber-soft: #fffbeb;
+      --rose: #f43f5e;
+      --rose-soft: #fff1f2;
+      --green: #10b981;
+      --green-soft: #ecfdf5;
+      --border: #e2e8f0;
+      --bg-dash: #f4f7fc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #fff3d6 0%, transparent 45%),
+        radial-gradient(circle at 90% 15%, #dbeafe 0%, transparent 45%),
+        radial-gradient(circle at 80% 90%, #e0e7ff 0%, transparent 45%),
+        #f8fafc;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand, .btn, .stat-val {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .landing-outer {
+      padding: 32px 24px 56px;
+      position: relative;
+    }
+
+    .mac-window {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+
+    .mac-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      background: rgba(248, 250, 252, 0.9);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .mac-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .mac-dot.red { background: #ff5f57; }
+    .mac-dot.yellow { background: #febc2e; }
+    .mac-dot.green { background: #28c840; }
+
+    .landing-body {
+      padding: 22px 36px 40px;
+      background: linear-gradient(135deg, rgba(255, 253, 245, 0.9) 0%, rgba(245, 249, 255, 0.9) 60%, rgba(238, 245, 255, 0.95) 100%);
+    }
+
+    .landing-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 4px 28px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+      margin-bottom: 34px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #4f8ef7 0%, #3b82f6 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.28);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border-color: #cbd5e1;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: #475569;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
+      max-width: 500px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.86rem;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .hero-meta .tick { color: var(--green); }
+
+    .hero-visual {
+      position: relative;
+      padding: 58px 20px 28px;
+    }
+
+    .mascot-float {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: auto;
+      z-index: 4;
+      filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.08));
+    }
+
+    .preview-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 46px 28px 34px;
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.08);
+      border: 1px solid #eef2f7;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: #334155;
+      z-index: 2;
+    }
+
+    .preview-line {
+      margin-bottom: 18px;
+    }
+
+    .preview-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .hl-green {
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .hl-yellow {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .tooltip-inline {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.79rem;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .tooltip-inline.warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .sticker {
+      position: absolute;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+      border: 2px solid #ffffff;
+      z-index: 5;
+      white-space: nowrap;
+    }
+
+    .sticker.s1 { top: 44px; left: -4px; background: #ffe4e6; color: #be123c; transform: rotate(-5deg); }
+    .sticker.s2 { top: 40px; right: -2px; background: #fef3c7; color: #b45309; transform: rotate(4deg); }
+    .sticker.s3 { bottom: 10px; left: 4px; background: #ede9fe; color: #6d28d9; transform: rotate(-3deg); }
+    .sticker.s4 { bottom: 6px; right: 8px; background: #dbeafe; color: #1d4ed8; transform: rotate(3deg); }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feat-card {
+      border-radius: 18px;
+      padding: 20px;
+      border: 1.5px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .feat-card.blue { background: #eff6ff; border-color: #bfdbfe; }
+    .feat-card.amber { background: #fffbeb; border-color: #fde68a; }
+    .feat-card.rose { background: #fff1f2; border-color: #fecdd3; }
+
+    .feat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .feat-card h3 { font-size: 1.05rem; margin-bottom: 4px; color: var(--ink); }
+    .feat-card p { font-size: 0.9rem; color: #475569; line-height: 1.5; }
+
+    .dash-outer {
+      padding: 0 24px 64px;
+    }
+
+    .dash-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      background: var(--bg-dash);
+      border-radius: 24px;
+      border: 1px solid #dbe4f3;
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 72px;
+      background: #fff;
+      border-right: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .side-logo {
+      margin-bottom: 12px;
+      display: grid;
+      place-items: center;
+    }
+
+    .side-logo img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .side-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .side-btn.active, .side-btn:hover {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .side-bottom {
+      margin-top: auto;
+      padding-top: 16px;
+    }
+
+    .dash-main {
+      flex: 1;
+      padding: 20px 26px 32px;
+      min-width: 0;
+    }
+
+    .dash-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .dash-topbar-left small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .dash-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .dash-head-row h2 { font-size: 1.6rem; }
+    .dash-head-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      border-radius: 10px;
+    }
+
+    .dash-top-grid {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+      margin-bottom: 16px;
+    }
+
+    .welcome-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 26px 210px 26px 28px;
+      border: 1px solid #e8eef7;
+      position: relative;
+      overflow: visible;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .welcome-card h3 { font-size: 1.5rem; margin-bottom: 6px; }
+    .welcome-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
+
+    .welcome-mascot {
+      position: absolute;
+      right: 12px;
+      top: -38px;
+      width: 210px;
+      height: auto;
+      pointer-events: none;
+      z-index: 3;
+      filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.08));
+    }
+
+    .quick-list {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 8px 20px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .status-col { display: flex; flex-direction: column; gap: 9px; }
+
+    .status-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .status-head span:last-child { font-size: 0.8rem; color: var(--blue); }
+
+    .status-item {
+      background: #fff;
+      border-radius: 13px;
+      padding: 10px 12px;
+      border: 1px solid #e8eef7;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    .status-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .status-ico.yellow { background: #f59e0b; }
+    .status-ico.pink { background: #ec4899; }
+    .status-ico.blue { background: #3b82f6; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid #e8eef7;
+    }
+
+    .stat-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .stat-ico.red { background: #ffe4e6; color: #e11d48; }
+    .stat-ico.blue { background: #dbeafe; color: #2563eb; }
+    .stat-ico.amber { background: #fef3c7; color: #d97706; }
+    .stat-ico.green { background: #dcfce7; color: #059669; }
+
+    .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+    .stat-val { font-size: 1.6rem; font-weight: 700; margin-top: 2px; }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid #e8eef7;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active { background: var(--blue-soft); color: var(--blue-dark); }
+
+    textarea {
+      width: 100%;
+      min-height: 200px;
+      border-radius: 14px;
+      border: 1.5px solid #e2e8f0;
+      padding: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus { border-color: var(--blue); }
+
+    .upload-zone {
+      display: none;
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #f8fafc;
+      cursor: pointer;
+    }
+
+    .upload-zone.show { display: block; }
+
+    .file-preview-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      font-size: 0.85rem;
+      color: #1e3a8a;
+      text-align: left;
+    }
+
+    .file-preview-box.show { display: block; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    .detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .detail-head h3 { font-size: 1.02rem; }
+    .detail-head span { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 16px 0;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 12px;
+    }
+
+    .item-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 9px;
+      background: #f8fafc;
+      font-size: 0.86rem;
+    }
+
+    .item-card.suspect { background: #fffbeb; border-color: #fde68a; }
+    .item-card ul { padding-left: 18px; margin: 6px 0; color: var(--muted); }
+    .item-saran { color: #065f46; font-weight: 700; margin-bottom: 8px; }
+
+    .about-outer {
+      padding: 0 24px 64px;
+    }
+
+    .about-card {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 24px;
+      padding: 32px 36px;
+      border: 1px solid #dbe4f3;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.06);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .about-card h2 {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+    }
+
+    .about-card p {
+      color: #475569;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .limit-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+
+    .limit-box strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .limit-box ul {
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: #78350f;
+      line-height: 1.55;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .about-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .about-item strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .about-item span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 980px) {
+      .hero, .features, .dash-top-grid, .stats-row, .work-grid, .about-card, .about-grid { grid-template-columns: 1fr; }
+      .nav-links, .sidebar { display: none; }
+      .sticker { display: none; }
+      .landing-body { padding: 18px; }
+      .welcome-card { padding-right: 24px; }
+      .welcome-mascot { position: static; width: 130px; margin: 12px auto 0; display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="landing-outer" id="top">
+    <div class="mac-window">
+      <div class="mac-bar">
+        <span class="mac-dot red"></span>
+        <span class="mac-dot yellow"></span>
+        <span class="mac-dot green"></span>
+      </div>
+
+      <div class="landing-body">
+        <nav class="landing-nav">
+          <a class="brand" href="#top">
+            <img src="/logo.png" alt="Logo SelaKata" />
+            <span>SelaKata</span>
+          </a>
+          <ul class="nav-links">
+            <li><a href="#fitur">Fitur</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+          </ul>
+          <a class="btn btn-primary" href="#dashboard">Coba Sekarang</a>
+        </nav>
+
+        <div class="hero">
+          <div>
+            <span class="hero-badge">Pemeriksa EYD V &amp; Tanda Baca</span>
+            <h1>Periksa kalimat &amp; ejaan akademikmu.</h1>
+            <p>
+              Tempel teks atau unggah file <code>.docx</code>. SelaKata membantu menandai
+              penulisan kata baku, huruf kapital, dan tanda baca berdasarkan aturan EYD V
+              serta teknologi AI &amp; NLP.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#dashboard">Mulai Periksa</a>
+              <button class="btn btn-outline" type="button" id="heroUploadBtn">Unggah .docx</button>
+            </div>
+            <div class="hero-meta">
+              <span><span class="tick">✓</span> Tanpa login</span>
+              <span><span class="tick">✓</span> Rule-Based EYD V</span>
+              <span><span class="tick">✓</span> Ekspor .docx</span>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img src="/mascot.png" alt="Maskot SelaKata" class="mascot-float" onerror="this.style.display='none'" />
+            <div class="sticker s1">Cek EYD V</div>
+            <div class="sticker s2">AI &amp; NLP</div>
+            <div class="sticker s3">Tanpa Login</div>
+            <div class="sticker s4">✓ Ekspor .docx</div>
+
+            <div class="preview-card">
+              <div class="preview-line">
+                <div>Laporan hasil praktik mahasiswa <span class="hl-green">dikampus</span> sudah selesai.</div>
+                <span class="tooltip-inline">dikampus → di kampus</span>
+              </div>
+
+              <div class="preview-line">
+                <div>Dosen memberikan <span class="hl-yellow">analisa</span> terhadap hasil penelitian.</div>
+                <span class="tooltip-inline warn">analisa → analisis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="features" id="fitur">
+          <div class="feat-card blue">
+            <div class="feat-icon">📄</div>
+            <h3>Aturan EYD V</h3>
+            <p>Memeriksa kata baku, huruf kapital, dan tanda baca pada teks bahasa Indonesia.</p>
+          </div>
+          <div class="feat-card amber">
+            <div class="feat-icon">🧠</div>
+            <h3>Model NLP &amp; Deep Learning</h3>
+            <p>Kombinasi Rule-Based, Logistic Regression, dan BiLSTM untuk deteksi kesalahan.</p>
+          </div>
+          <div class="feat-card rose">
+            <div class="feat-icon">📥</div>
+            <h3>Format .docx Terjaga</h3>
+            <p>Unggah dokumen Word dan unduh kembali hasil perbaikannya tanpa merusak tata letak.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dash-outer" id="dashboard">
+    <div class="dash-shell">
+      <aside class="sidebar">
+        <a href="#top" class="side-logo" title="Kembali ke atas">
+          <img src="/logo.png" alt="SelaKata" />
+        </a>
+        <a href="#dashboard" class="side-btn active" title="Dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        </a>
+        <button type="button" class="side-btn" id="sideTextBtn" title="Tulis / Tempel Teks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </button>
+        <button type="button" class="side-btn" id="sideDocBtn" title="Unggah Dokumen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </button>
+        <button type="button" class="side-btn" id="sideExportBtn" title="Unduh .docx">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+
+        <div class="side-bottom">
+          <a href="#tentang" class="side-btn" title="Tentang / Bantuan">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </a>
+        </div>
+      </aside>
+
+      <main class="dash-main">
+        <div class="dash-topbar">
+          <div class="dash-topbar-left">
+            <strong>SelaKata</strong>
+            <small>Pemeriksa ejaan &amp; pola kalimat akademik</small>
+          </div>
+          <a href="#top" style="font-size: 0.85rem; color: var(--muted); text-decoration: none; font-weight: 700;">↑ Kembali ke Atas</a>
+        </div>
+
+        <div class="dash-head-row">
+          <h2>Dashboard</h2>
+          <div class="dash-head-actions">
+            <button class="btn btn-outline btn-sm" type="button" id="sampleTopBtn">Coba Teks Contoh</button>
+            <button class="btn btn-primary btn-sm" type="button" id="topCheckBtn">+ Periksa Dokumen</button>
+          </div>
+        </div>
+
+        <div class="dash-top-grid">
+          <div class="welcome-card">
+            <div>
+              <h3>Oh, hi There!</h3>
+              <p>Pilih cara untuk mulai memeriksa dan merapikan ejaan tulisanmu.</p>
+              <div class="quick-list">
+                <span>✍️ Tulis / Tempel Teks</span>
+                <span>📄 Unggah .docx / .txt</span>
+                <span>⚡ Periksa Otomatis</span>
+                <span>⬇️ Unduh Versi Rapi</span>
+              </div>
+            </div>
+            <img src="/mascot.png" alt="Maskot SelaKata" class="welcome-mascot" onerror="this.style.display='none'" />
+          </div>
+
+          <div class="status-col">
+            <div class="status-head">
+              <span>Status &amp; Tindakan</span>
+              <span id="statusBadge">Menunggu</span>
+            </div>
+            <div class="status-item">
+              <div class="status-ico yellow">!</div>
+              <div id="statusLine1">Tempel teks atau unggah file <b>.docx / .txt</b> di bawah untuk mulai.</div>
+            </div>
+            <div class="status-item">
+              <div class="status-ico pink">✎</div>
+              <div id="statusLine2">Deteksi otomatis ejaan EYD, kapital, dan kata tidak baku.</div>
+            </div>
+            <div class="status-item">
+              <div class="status-ico blue">✓</div>
+              <div id="statusLine3">Siap mengekspor hasil rapi ke format <b>.docx</b>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-ico red">📄</div>
+            <div class="stat-label">Total Kalimat</div>
+            <div class="stat-val" id="statKalimat">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-ico blue">ⓘ</div>
+            <div class="stat-label">Perlu Diperbaiki</div>
+            <div class="stat-val" id="statPerlu">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-ico amber">⚠</div>
+            <div class="stat-label">Perlu Dicek Lagi</div>
+            <div class="stat-val" id="statCuriga">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-ico green">↗</div>
+            <div class="stat-label">Persentase Salah</div>
+            <div class="stat-val" id="statPersen">0%</div>
+          </div>
+        </div>
+
+        <div class="work-grid">
+          <div class="panel">
+            <div class="tabs">
+              <button type="button" class="tab-btn active" id="tabText">✍️ Tulis / Tempel Teks</button>
+              <button type="button" class="tab-btn" id="tabFile">📄 Unggah File (.docx / .txt)</button>
+            </div>
+
+            <input type="file" id="fileInput" accept=".docx,.txt" hidden />
+            <textarea id="textInput" placeholder="Tempel paragraf tugas, makalah, atau laporanmu di sini..."></textarea>
+
+            <div class="upload-zone" id="uploadZone">
+              <strong style="color: var(--ink);">Klik untuk pilih file .docx atau .txt</strong>
+              <p style="font-size: 0.85rem; margin-top: 6px;" id="fileMeta">Belum ada file dipilih.</p>
+              <div class="file-preview-box" id="filePreview"></div>
+            </div>
+
+            <div class="toolbar">
+              <button class="btn btn-primary btn-sm" type="button" id="checkBtn">Periksa Sekarang</button>
+              <button class="btn btn-outline btn-sm" type="button" id="sampleBtn">Coba Teks Contoh</button>
+              <button class="btn btn-outline btn-sm" type="button" id="resetBtn">Selesai / Reset</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="detail-head">
+              <h3>Detail Temuan &amp; Perbaikan</h3>
+              <span>Otomatis</span>
+            </div>
+
+            <div id="findingsList">
+              <div class="empty-msg">Belum ada hasil pemeriksaan. Klik <b>Periksa Sekarang</b> untuk melihat detail.</div>
+            </div>
+
+            <div class="toolbar">
+              <button class="btn btn-primary btn-sm" type="button" id="applyAllBtn" disabled>Terapkan Semua</button>
+              <button class="btn btn-outline btn-sm" type="button" id="exportBtn" disabled>Unduh (.docx)</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <section class="about-outer" id="tentang">
+    <div class="about-card">
+      <div>
+        <h2>Tentang SelaKata</h2>
+        <p>
+          SelaKata adalah alat bantu pemeriksaan ejaan, kata baku, huruf kapital,
+          dan tanda baca untuk tulisan akademik berbahasa Indonesia. Seluruh
+          pemeriksaan dijalankan langsung di server proyek tanpa perlu login.
+        </p>
+
+        <div class="limit-box">
+          <strong>Keterbatasan Aturan EYD V &amp; Sistem</strong>
+          <ul>
+            <li><b>Tanda baca tengah kalimat:</b> belum mendeteksi penempatan koma, titik dua, titik koma, tanda pisah, maupun tanda kutip secara kontekstual.</li>
+            <li><b>Kata depan (di-, ke-, dari-):</b> hanya menangkap pola yang ada di kamus CSV; belum membedakan imbuhan pasif vs. penunjuk tempat untuk kata baru.</li>
+            <li><b>Huruf kapital tengah kalimat:</b> hanya merapikan awal kalimat; belum mendeteksi nama orang, gelar, geografis, instansi, bulan, hari, atau singkatan resmi.</li>
+            <li><b>Huruf miring (italic):</b> belum menandai istilah asing, bahasa daerah, atau judul buku/jurnal.</li>
+            <li><b>Angka, bilangan, &amp; satuan:</b> belum memeriksa aturan penulisan angka vs. huruf, desimal/ribuan, atau spasi satuan (mis. <code>5 cm</code>).</li>
+            <li><b>Partikel, kata ulang, &amp; bentuk terikat:</b> belum mencakup partikel (<i>-lah, -kah, pun</i>), tanda hubung kata ulang, maupun bentuk terikat (<i>non-, pasca-, sub-, antar-</i>).</li>
+            <li><b>Kata baku di luar kamus CSV:</b> kata tidak baku yang belum terdaftar di CSV tidak akan diperbaiki otomatis.</li>
+            <li><b>Pengecualian teknis &amp; elemen .docx:</b> istilah teknis/path/URL sengaja dilewati, dan teks pada gambar atau <i>header/footer</i> belum ikut diperiksa.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-item">
+          <strong>Rule-Based EYD V</strong>
+          <span>Mendeteksi kapital awal, tanda baca akhir, spasi, serta kata tidak baku dari kamus CSV.</span>
+        </div>
+        <div class="about-item">
+          <strong>AI &amp; NLP</strong>
+          <span>Kombinasi Logistic Regression, BiLSTM, dan IndoBERT untuk menandai kalimat yang perlu dicek lagi.</span>
+        </div>
+        <div class="about-item">
+          <strong>Ekspor .docx</strong>
+          <span>Mengunduh kembali dokumen Word dengan sorotan warna tanpa merusak tata letak asli.</span>
+        </div>
+        <div class="about-item">
+          <strong>Tanpa Login</strong>
+          <span>Langsung tempel teks atau unggah file, tanpa perlu membuat akun.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const SAMPLE_TEXT = `pada penelitian ini kami melakukan analisa data dikampus menggunakan metoda kuantitatif
+hasil pengujian menunjukan bahwa sistim berjalan dengan baik tanpa kendala
+laporan akhir ini sudah sesuai pedoman akademik .`;
+
+    const fileInput = document.getElementById('fileInput');
+    const textInput = document.getElementById('textInput');
+    const uploadZone = document.getElementById('uploadZone');
+    const fileMeta = document.getElementById('fileMeta');
+    const filePreview = document.getElementById('filePreview');
+    const findingsList = document.getElementById('findingsList');
+    const statusBadge = document.getElementById('statusBadge');
+
+    const tabText = document.getElementById('tabText');
+    const tabFile = document.getElementById('tabFile');
+    const checkBtn = document.getElementById('checkBtn');
+    const topCheckBtn = document.getElementById('topCheckBtn');
+    const sampleBtn = document.getElementById('sampleBtn');
+    const sampleTopBtn = document.getElementById('sampleTopBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const applyAllBtn = document.getElementById('applyAllBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const heroUploadBtn = document.getElementById('heroUploadBtn');
+    const sideTextBtn = document.getElementById('sideTextBtn');
+    const sideDocBtn = document.getElementById('sideDocBtn');
+    const sideExportBtn = document.getElementById('sideExportBtn');
+
+    let uploadedDocxFile = null;
+    let lastResult = null;
+    let replacements = {};
+
+    function switchTab(mode) {
+      const isFile = mode === 'file';
+      tabText.classList.toggle('active', !isFile);
+      tabFile.classList.toggle('active', isFile);
+      textInput.style.display = isFile ? 'none' : 'block';
+      uploadZone.classList.toggle('show', isFile);
+    }
+
+    tabText.addEventListener('click', () => switchTab('text'));
+    tabFile.addEventListener('click', () => switchTab('file'));
+    uploadZone.addEventListener('click', () => fileInput.click());
+
+    sideTextBtn.addEventListener('click', () => {
+      switchTab('text');
+      document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+      textInput.focus();
+    });
+
+    function jumpToUpload() {
+      document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+      switchTab('file');
+      fileInput.click();
+    }
+
+    heroUploadBtn.addEventListener('click', jumpToUpload);
+    sideDocBtn.addEventListener('click', jumpToUpload);
+
+    fileInput.addEventListener('change', async () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      uploadedDocxFile = file.name.toLowerCase().endsWith('.docx') ? file : null;
+      fileMeta.innerHTML = `File aktif: <b>${escapeHtml(file.name)}</b>`;
+      statusBadge.textContent = 'Mengunggah...';
+
+      const form = new FormData();
+      form.append('file', file);
+      try {
+        const res = await fetch('/api/upload', { method: 'POST', body: form });
+        const data = await res.json();
+        const extracted = data.text || '';
+        textInput.value = extracted;
+        const snippet = extracted.slice(0, 180) + (extracted.length > 180 ? '...' : '');
+        filePreview.innerHTML = `<b>Siap diperiksa</b> (${extracted.length} karakter)<br>${escapeHtml(snippet)}`;
+        filePreview.classList.add('show');
+        statusBadge.textContent = 'File dimuat';
+      } catch (e) {
+        statusBadge.textContent = 'Gagal unggah';
+      }
+    });
+
+    function loadSample() {
+      switchTab('text');
+      textInput.value = SAMPLE_TEXT;
+      document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    sampleBtn.addEventListener('click', loadSample);
+    sampleTopBtn.addEventListener('click', loadSample);
+
+    async function runCheck() {
+      const text = textInput.value.trim();
+      if (!text) return;
+
+      statusBadge.textContent = 'Memeriksa...';
+      checkBtn.disabled = true;
+      topCheckBtn.disabled = true;
+      checkBtn.textContent = 'Memeriksa...';
+      topCheckBtn.textContent = 'Memeriksa...';
+      findingsList.innerHTML = '<div class="empty-msg">Sedang memeriksa teks... mohon tunggu sebentar.</div>';
+
+      try {
+        const res = await fetch('/api/check', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text }),
+        });
+        const data = await res.json();
+        renderResult(data);
+        statusBadge.textContent = 'Selesai';
+      } catch (e) {
+        statusBadge.textContent = 'Error';
+        findingsList.innerHTML = '<div class="empty-msg">Terjadi kesalahan saat memeriksa teks.</div>';
+      } finally {
+        checkBtn.disabled = false;
+        topCheckBtn.disabled = false;
+        checkBtn.textContent = 'Periksa Sekarang';
+        topCheckBtn.textContent = '+ Periksa Dokumen';
+      }
+    }
+
+    checkBtn.addEventListener('click', runCheck);
+    topCheckBtn.addEventListener('click', runCheck);
+
+    function renderResult(data) {
+      lastResult = data;
+      replacements = {};
+
+      document.getElementById('statKalimat').textContent = data.n_kalimat ?? 0;
+      document.getElementById('statPerlu').textContent = data.n_perlu ?? 0;
+      document.getElementById('statCuriga').textContent = data.n_curiga ?? 0;
+      document.getElementById('statPersen').textContent = `${data.persentase ?? 0}%`;
+
+      if (data.calls && data.calls[0]) document.getElementById('statusLine1').innerHTML = data.calls[0].text;
+      if (data.calls && data.calls[1]) document.getElementById('statusLine2').innerHTML = data.calls[1].text;
+      if (data.calls && data.calls[2]) document.getElementById('statusLine3').innerHTML = data.calls[2].text;
+
+      findingsList.innerHTML = '';
+
+      if (!(data.temuan && data.temuan.length) && !(data.curiga && data.curiga.length)) {
+        findingsList.innerHTML = '<div class="empty-msg">Tidak ada temuan. Teks sudah rapi sesuai aturan dasar.</div>';
+      }
+
+      let hasActionableFix = false;
+
+      (data.temuan || []).forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        const issues = (item.masalah || []).map(m => `<li>${m}</li>`).join('');
+        const isSame = item.kalimat.trim() === item.saran.trim();
+        if (!isSame) hasActionableFix = true;
+
+        card.innerHTML = `
+          <div><strong>Baris #${item.no}</strong> · Perlu diperbaiki</div>
+          <div style="margin-top:4px;">${escapeHtml(item.kalimat)}</div>
+          <ul>${issues}</ul>
+          <div class="item-saran">Saran: ${escapeHtml(item.saran)}</div>
+          <button type="button" class="btn btn-outline btn-sm" ${isSame ? 'disabled' : ''}>
+            ${isSame ? 'Tidak ada perubahan' : 'Terapkan'}
+          </button>
+        `;
+
+        if (!isSame) {
+          card.querySelector('button').addEventListener('click', (ev) => {
+            replacements[item.kalimat] = item.saran;
+            textInput.value = textInput.value.replace(item.kalimat, item.saran);
+            ev.target.textContent = 'Diterapkan ✓';
+            ev.target.disabled = true;
+          });
+        }
+
+        findingsList.appendChild(card);
+      });
+
+      (data.curiga || []).forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'item-card suspect';
+        card.innerHTML = `
+          <div><strong>Baris #${item.no}</strong> · Perlu dicek lagi (${Math.round(item.skor * 100)}%)</div>
+          <div style="margin-top:4px;">${escapeHtml(item.kalimat)}</div>
+        `;
+        findingsList.appendChild(card);
+      });
+
+      applyAllBtn.disabled = !hasActionableFix;
+      exportBtn.disabled = !uploadedDocxFile;
+    }
+
+    applyAllBtn.addEventListener('click', () => {
+      if (!lastResult || !lastResult.temuan) return;
+      let updated = textInput.value;
+      lastResult.temuan.forEach(item => {
+        if (item.kalimat.trim() !== item.saran.trim()) {
+          replacements[item.kalimat] = item.saran;
+          updated = updated.replace(item.kalimat, item.saran);
+        }
+      });
+      textInput.value = updated;
+      findingsList.querySelectorAll('button').forEach(b => {
+        if (!b.disabled) {
+          b.textContent = 'Diterapkan ✓';
+          b.disabled = true;
+        }
+      });
+      applyAllBtn.disabled = true;
+      statusBadge.textContent = 'Semua diterapkan';
+    });
+
+    async function exportDocx() {
+      if (!uploadedDocxFile || !lastResult) return;
+      const suspects = (lastResult.curiga || []).map(c => c.kalimat);
+      const form = new FormData();
+      form.append('file', uploadedDocxFile);
+      form.append('replacements', JSON.stringify(replacements));
+      form.append('suspects', JSON.stringify(suspects));
+
+      statusBadge.textContent = 'Mengekspor...';
+      try {
+        const res = await fetch('/api/export-docx', { method: 'POST', body: form });
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'selakata_hasil_rapi.docx';
+        a.click();
+        URL.revokeObjectURL(url);
+        statusBadge.textContent = 'Diunduh';
+      } catch (e) {
+        statusBadge.textContent = 'Gagal ekspor';
+      }
+    }
+
+    exportBtn.addEventListener('click', exportDocx);
+    sideExportBtn.addEventListener('click', exportDocx);
+
+    resetBtn.addEventListener('click', () => {
+      textInput.value = '';
+      fileInput.value = '';
+      uploadedDocxFile = null;
+      lastResult = null;
+      replacements = {};
+      fileMeta.textContent = 'Belum ada file dipilih.';
+      filePreview.classList.remove('show');
+      filePreview.innerHTML = '';
+      document.getElementById('statKalimat').textContent = '0';
+      document.getElementById('statPerlu').textContent = '0';
+      document.getElementById('statCuriga').textContent = '0';
+      document.getElementById('statPersen').textContent = '0%';
+      findingsList.innerHTML = '<div class="empty-msg">Belum ada hasil pemeriksaan. Klik <b>Periksa Sekarang</b> untuk melihat detail.</div>';
+      applyAllBtn.disabled = true;
+      exportBtn.disabled = true;
+      statusBadge.textContent = 'Menunggu';
+    });
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
