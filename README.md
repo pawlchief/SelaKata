@@ -10,6 +10,15 @@
 
 ---
 
+## Akses Online
+## Akses Online
+
+SelaKata bisa diakses secara online tanpa instalasi:
+
+**[Buka SelaKata](https://selakata.erlitaal.my.id/)**
+
+---
+
 ## Daftar Isi
 
 - [Fitur Utama](#fitur-utama)
