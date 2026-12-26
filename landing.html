@@ -958,7 +958,6 @@
 
             <div class="toolbar">
               <button class="btn btn-primary btn-sm" type="button" id="checkBtn">Periksa Sekarang</button>
-              <button class="btn btn-outline btn-sm" type="button" id="sampleBtn">Coba Teks Contoh</button>
               <button class="btn btn-outline btn-sm" type="button" id="resetBtn">Selesai / Reset</button>
             </div>
           </div>
@@ -1030,10 +1029,6 @@
   </section>
 
   <script>
-    const SAMPLE_TEXT = `pada penelitian ini kami melakukan analisa data dikampus menggunakan metoda kuantitatif
-hasil pengujian menunjukan bahwa sistim berjalan dengan baik tanpa kendala
-laporan akhir ini sudah sesuai pedoman akademik .`;
-
     const fileInput = document.getElementById('fileInput');
     const textInput = document.getElementById('textInput');
     const uploadZone = document.getElementById('uploadZone');
@@ -1046,8 +1041,6 @@ laporan akhir ini sudah sesuai pedoman akademik .`;
     const tabFile = document.getElementById('tabFile');
     const checkBtn = document.getElementById('checkBtn');
     const topCheckBtn = document.getElementById('topCheckBtn');
-    const sampleBtn = document.getElementById('sampleBtn');
-    const sampleTopBtn = document.getElementById('sampleTopBtn');
     const resetBtn = document.getElementById('resetBtn');
     const applyAllBtn = document.getElementById('applyAllBtn');
     const exportBtn = document.getElementById('exportBtn');
@@ -1109,15 +1102,6 @@ laporan akhir ini sudah sesuai pedoman akademik .`;
         statusBadge.textContent = 'Gagal unggah';
       }
     });
-
-    function loadSample() {
-      switchTab('text');
-      textInput.value = SAMPLE_TEXT;
-      document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    sampleBtn.addEventListener('click', loadSample);
-    sampleTopBtn.addEventListener('click', loadSample);
 
     async function runCheck() {
       const text = textInput.value.trim();
