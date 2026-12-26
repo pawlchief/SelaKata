@@ -11,7 +11,6 @@
 ---
 
 ## Akses Online
-## Akses Online
 
 SelaKata bisa diakses secara online tanpa instalasi:
 
@@ -130,8 +129,8 @@ Eksperimen **CampusEYD Agent**, klasifikasi kalimat `Aman` (0) atau `Perlu Korek
 ### 1. Menggunakan Python (`venv`)
 
 ```bash
-git clone https://github.com/pawlchief/selakata.git
-cd selakata
+git clone https://github.com/pawlchief/SelaKata.git
+cd SelaKata
 
 python -m venv .venv
 ```
